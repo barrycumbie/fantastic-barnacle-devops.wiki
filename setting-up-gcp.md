@@ -1,4 +1,4 @@
-> here's [lucas' guide](https://github.com/LucasHasting/Friday/wiki/fridayoclock-Infrastructure-%E2%80%90-A-Guide)
+> a must 👀 ! here's [lucas' guide](https://github.com/LucasHasting/Friday/wiki/fridayoclock-Infrastructure-%E2%80%90-A-Guide)
 
 ## 1️⃣ on `local bash`
 
