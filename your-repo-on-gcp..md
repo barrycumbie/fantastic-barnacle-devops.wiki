@@ -1,38 +1,6 @@
 > here's [lucas' guide](https://github.com/LucasHasting/Friday/wiki/fridayoclock-Infrastructure-%E2%80%90-A-Guide)
 
-## 1️⃣ on `local bash`
-
-> `local bash` ==> your dev box terminal 
-
-- `cd` to dir/ where keys are (mine in a `.ssh/` directory)
-- `ls -a #look if it exists`
-- if not: 
-```bash
-mkdir .ssh # start from scratch 
-```
-
-- Gen keys
-```bash
-ssh-keygen -t ed25519
-```
-
-- @ prompts: 
-  - name it what you want (mine is `solid-key`)
-  - no passphrase, just hit enter. 
-
-- things messy? Need to restart? Jump to [nuke & re-gen keys](https://github.com/barrycumbie/fantastic-barnacle-devops/wiki/your-repo-on-gcp.#-nuke--re-gen-keys-on-local-bash) 
-
-## 2️⃣ on g/cloud ☁️ 
-
-- Named: you pick, make it identifiable with your repo: `fantastic-barnancle-devops-machine`
-- options I selected
-  - `N1`
-  - `Shared-core, f1-micro` 
-  - Put in SSH public key (copied from `local bash`: `cat solid-key.pub`
-  - select: `http` & `https` on firewall
-- save it!
-- grab the external URL, e.g., http://34.56.120.230/
-> [complete g/cloud vm instance config](https://github.com/barrycumbie/solid-guide-subdomain/wiki/G-Cloud-Confi) 
+## [1️⃣ & 2️⃣](https://github.com/barrycumbie/fantastic-barnacle-devops/wiki/setting-up-gcp) 
 
 ## 3️⃣ back to `local bash`: ssh, init code, & `nginx`
 
