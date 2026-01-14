@@ -213,6 +213,6 @@ sudo systemctl restart nginx
 - head over to your site, mine is: http://34.56.120.230
   - ⌛ might have to wait a few
 
-## 5️⃣ Now, set up [:octocat: ci/cd](https://github.com/barrycumbie/fantastic-barnacle-devops/wiki/ci-cd-on-GitHub)
+## 5️⃣ Now, set up [:octocat: ci/cd](https://github.com/barrycumbie/fantastic-barnacle-devops/wiki/ci-cd-on-GitHub.)
 
 
