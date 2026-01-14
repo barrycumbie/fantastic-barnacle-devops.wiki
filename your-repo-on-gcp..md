@@ -20,7 +20,7 @@ ssh-keygen -t ed25519
   - name it what you want (mine is `solid-key`)
   - no passphrase, just hit enter. 
 
-- things messy? Need to restart? Head down to 
+- things messy? Need to restart? Jump to [nuke & re-gen keys](https://github.com/barrycumbie/fantastic-barnacle-devops/wiki/your-repo-on-gcp.#-nuke--re-gen-keys-on-local-bash) 
 
 ## 2️⃣ on g/cloud ☁️ 
 
