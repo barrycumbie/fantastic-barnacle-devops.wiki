@@ -1,6 +1,6 @@
 > here's [lucas' guide](https://github.com/LucasHasting/Friday/wiki/fridayoclock-Infrastructure-%E2%80%90-A-Guide)
 
-## [1️⃣ & 2️⃣](https://github.com/barrycumbie/fantastic-barnacle-devops/wiki/setting-up-gcp) 
+## [👀 steps 1️⃣ & 2️⃣](https://github.com/barrycumbie/fantastic-barnacle-devops/wiki/setting-up-gcp) 
 
 ## 3️⃣ back to `local bash`: ssh, init code, & `nginx`
 
