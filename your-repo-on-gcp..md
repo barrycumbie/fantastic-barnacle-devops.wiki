@@ -20,6 +20,8 @@ ssh-keygen -t ed25519
   - name it what you want (mine is `solid-key`)
   - no passphrase, just hit enter. 
 
+- things messy? Need to restart? Head down to 
+
 ## 2️⃣ on g/cloud ☁️ 
 
 - Named: you pick, make it identifiable with your repo: `fantastic-barnancle-devops-machine`
@@ -216,3 +218,27 @@ sudo systemctl restart nginx
 ## 5️⃣ Now, set up [:octocat: ci/cd](https://github.com/barrycumbie/fantastic-barnacle-devops/wiki/ci-cd-on-GitHub.)
 
 
+==
+
+## ⭐ nuke & re-gen keys, on `local bash`
+> local bash ==> your dev box terminal
+
+- remove all ssh keys: 
+- `cd` to the `dir/` where keys are (mine in a `.ssh/` directory)
+
+```bash 
+rm -r .ssh # removes entire directory, ⚠️ don't do this if you have other ssh keys you are using`
+```
+
+```bash 
+ mkdir .ssh # starting over
+```
+
+- Re-Gen keys
+```bash 
+ssh-keygen -t ed25519
+```
+
+- @ prompts:
+name it what you want (mine is solid-key)
+no passphrase, just hit enter.
