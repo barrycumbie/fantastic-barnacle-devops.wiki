@@ -1,6 +1,5 @@
-## Add users via Google Cloud IAM + OS Login (recommended)
-
-This is the cleanest method because access is tied to Google accounts and centrally managed.
+## Add users via Google Cloud IAM 
+> add your ScrumMaster and dev team. 
 
 ## IAM Steps
 1. Go to Google Cloud Console → IAM & Admin → IAM
