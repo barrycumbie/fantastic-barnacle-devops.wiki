@@ -1,7 +1,7 @@
 ## 1️⃣ on your `local/bash`, copy your private key
 
 ```bash
-cat solid-key #or whatever your's is named
+cat solid-key #or whatever your's is named, `devOps-key...myApp-key`
 ```
 
 - 👀 something like
