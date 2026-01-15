@@ -11,6 +11,12 @@
 mkdir .ssh # start from scratch 
 ```
 
+- go to that new `.ssh` dir
+
+```bash
+cd .ssh
+```
+
 - Gen keys
 ```bash
 ssh-keygen -t ed25519
