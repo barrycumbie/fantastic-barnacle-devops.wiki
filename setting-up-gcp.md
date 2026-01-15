@@ -22,6 +22,24 @@ ssh-keygen -t ed25519
 
 - things messy? Need to restart? Jump to [nuke & re-gen keys](https://github.com/barrycumbie/fantastic-barnacle-devops/wiki/your-repo-on-gcp.#-nuke--re-gen-keys-on-local-bash) 
 
+### how to view your keys
+
+- `cat solid-key` # your PRIVATE 🔐  key, keep super secret (email yourself?)
+- `cat solid-key.pub` # your PUBLIC 🔒 key, okay to share on gcp
+
+- 👀 your PRIVATE 🔐 key will look something like
+
+```bash
+-----BEGIN OPENSSH PRIVATE KEY-----
+...buncha stuff here
+ ...and more stuff
+...stuff stuff stuff
+-----END OPENSSH PRIVATE KEY-----
+```
+
+- ☝🏼 when using it (on :octocat: secrets) make sure you `copy` ALL that, from `-----BEGIN...` to `...KEY-----`
+
+
 ## 2️⃣ set up gcp compute engine vm instance
 
 - Named: you pick, make it identifiable with your repo: `fantastic-barnancle-devops-machine`
