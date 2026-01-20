@@ -1,0 +1,142 @@
+# SSL Setup for Node.js on GCP (Single VM, Nginx + Encrypt)
+
+## Architecture:
+`Internet → HTTPS (Nginx + Let’s Encrypt) → Node.js on localhost:3000`
+
+## Prereqs: 
+- Compute Engine VM (Ubuntu/Debian).
+- Node app runs on port 3000 (via PM2 or node).
+- <<A domain and can edit DNS>> 👈🏼 via Cumbie
+- A static external IP to the GCP VM. 
+
+---
+<!--
+## 1. Assign Static External IP (Recommended)
+
+In GCP Console:
+VPC Network → IP addresses → Reserve Static Address (Regional, External)
+
+Attach it to your VM so the IP never changes.
+
+---
+
+## . Point DNS to Your VM
+
+At your domain registrar / DNS provider:
+
+Create records:
+
+A     yourdomain.com        → <YOUR_VM_STATIC_IP>  
+A     www.yourdomain.com    → <YOUR_VM_STATIC_IP>
+
+Wait until:
+```bash
+ping yourdomain.com
+
+resolves to your VM IP.
+-->
+
+
+4. Install Nginx and Certbot
+On the VM:
+
+```bash
+sudo apt update
+sudo apt install -y nginx certbot python3-certbot-nginx
+```
+
+Enable Nginx:
+
+```bash
+sudo systemctl enable nginx
+sudo systemctl start nginx
+```
+
+Test:
+Open http://yourdomain.com — you should see the Nginx welcome page.
+
+5. Create Nginx Reverse Proxy Config
+Create a site file:
+sudo nano /etc/nginx/sites-available/yourdomain.com
+Paste:
+server {
+    listen 80;
+    server_name yourdomain.com www.yourdomain.com;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+
+        # WebSocket / keep-alive support
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+
+        # Standard proxy headers
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+Enable the site:
+sudo ln -s /etc/nginx/sites-available/yourdomain.com /etc/nginx/sites-enabled/
+sudo nginx -t
+sudo systemctl reload nginx
+At this point:
+http://yourdomain.com should load your Node app.
+6. Issue SSL Certificate (Let’s Encrypt) + Auto HTTPS Redirect
+Run:
+sudo certbot --nginx -d yourdomain.com -d www.yourdomain.com
+When prompted:
+Enter email
+Agree to terms
+Choose: Redirect HTTP to HTTPS
+Certbot will:
+Fetch certificate
+Modify Nginx
+Enable HTTPS on port 443
+Force HTTP → HTTPS
+Test:
+Open https://yourdomain.com/
+You should see a valid lock icon.
+7. Enable Auto-Renewal
+Check renewal timer:
+sudo systemctl status certbot.timer
+Test renewal:
+sudo certbot renew --dry-run
+Certificates auto-renew every ~60 days.
+8. Update Node / Express for Proxy Awareness (Important)
+In your Node app (Express):
+app.set('trust proxy', 1);
+If you use cookies / sessions:
+app.use(session({
+  cookie: {
+    secure: true,
+    sameSite: 'lax'
+  }
+}));
+This ensures:
+req.secure works
+HTTPS cookies behave correctly
+No redirect loops
+9. Optional Hardening (Recommended)
+Redirect naked IP access
+Add default server block to block IP access if desired.
+Only allow local access to Node
+Make sure Node listens on:
+app.listen(3000, '127.0.0.1');
+So it’s not exposed publicly.
+
+
+
+3. Open Firewall Ports 80 and 443
+In GCP:
+VPC Network → Firewall → Create Rule
+Name: allow-http-https
+Direction: Ingress
+Targets: All instances (or your VM tag)
+Source IP ranges: 0.0.0.0/0
+Protocols:
+tcp:80
+tcp:443
+Node port (3000) should NOT be publicly open.
