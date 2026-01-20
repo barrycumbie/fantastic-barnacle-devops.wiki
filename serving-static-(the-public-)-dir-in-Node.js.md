@@ -38,7 +38,7 @@ app.listen(3000, () => console.log('http://localhost:3000'));
 
 ➡️ Now public/style.css is available at GET /style.css.
 
-### 2. Mount Under a Virtual Path
+### 2️⃣ . Mount Under a Virtual Path
 
 ```js
 // Files in ./assets will be served under /static/*
@@ -46,14 +46,14 @@ app.use('/static', express.static('assets'));
 // Example: assets/img/logo.png → GET /static/img/logo.png
 ```
 
-### 3. Serve Multiple Directories
+### 3️⃣ . Serve Multiple Directories
 Order matters — the first match wins.
 ```js
 app.use(express.static('public'));   // primary
 app.use(express.static('docs'));     // fallback if not found in public
 ```
 
-### 4. Caching & Performance
+### 4️⃣ . Caching & Performance
 Pass options to control caching headers:
 ```
 app.use('/static', express.static('assets', {
@@ -70,14 +70,14 @@ import compression from 'compression';
 app.use(compression()); // Enables gzip/br compression if supported
 ```
 
-### 5. Security Tips
+### 5️⃣. Security Tips
 import helmet from 'helmet';
 app.use(helmet()); // sensible security headers
 Keep secrets/server files outside your static folders.
 Express does not list directories by default (404 if no file).
 Be explicit about which folders are public.
 
-### 6. Single-Page App (SPA) Fallback
+### 6️⃣. Single-Page App (SPA) Fallback
 If you’re serving a client-side router (React, Vue, Angular), send index.html for unknown paths after static middleware:
 ```
 import { join } from 'path';
@@ -89,7 +89,7 @@ app.get('*', (req, res) => {
 });
 ```
 
-## #7. Common Gotchas
+## 7️⃣. Common Gotchas
 * Wrong working dir: Use absolute paths `(path.join(__dirname, 'public'))`.
 * ESM vs CJS: In ESM you don’t have `__dirname` — reconstruct it with fileURLToPath.
 * Order matters: Place `app.use(express.static(...))` before routes that might catch the same paths.
