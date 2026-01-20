@@ -51,3 +51,10 @@ Add the following symbolic link.
 ```bash
 sudo ln -s /etc/nginx/sites-available/reverse-proxy /etc/nginx/sites-enabled/
 ```
+
+## restart nginx
+
+```bash
+sudo nginx -t # tests the syntax
+sudo systemctl reload nginx
+```
