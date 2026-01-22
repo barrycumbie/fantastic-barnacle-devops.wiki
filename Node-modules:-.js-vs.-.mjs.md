@@ -15,7 +15,7 @@ export default myThing;
 Node now supports both systems, so it needs a way to tell them apart.
 
 ### File Extensions and Module Types
-*.mj* s → Always treated as an ES module.
+* .mjs → Always treated as an ES module.
 * .cjs → Always treated as a CommonJS module.
 * .js → Ambiguous. The meaning depends on your package.json.
 
