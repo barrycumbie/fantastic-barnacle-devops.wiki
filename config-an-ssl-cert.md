@@ -57,8 +57,14 @@ Open http://yourdomain.com — you should see the Nginx welcome page.
 
 5. Create Nginx Reverse Proxy Config
 Create a site file:
+
+```bash
 sudo nano /etc/nginx/sites-available/yourdomain.com
-Paste:
+```
+
+in `reverse-proxy`
+
+```bash
 server {
     listen 80;
     server_name yourdomain.com www.yourdomain.com;
@@ -78,12 +84,19 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
     }
 }
+```
+
 Enable the site:
+
+```bash
 sudo ln -s /etc/nginx/sites-available/yourdomain.com /etc/nginx/sites-enabled/
 sudo nginx -t
 sudo systemctl reload nginx
+```
+
 At this point:
 http://yourdomain.com should load your Node app.
+
 6. Issue SSL Certificate (Let’s Encrypt) + Auto HTTPS Redirect
 Run:
 sudo certbot --nginx -d yourdomain.com -d www.yourdomain.com
