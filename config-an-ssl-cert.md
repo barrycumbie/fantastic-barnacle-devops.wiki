@@ -6,7 +6,7 @@
 ## Prereqs: 
 - Compute Engine VM (Ubuntu/Debian).
 - Node app runs on port 3000 (via PM2 or node).
-- <<A domain and can edit DNS>> 👈🏼 via Cumbie
+- {{A domain and can edit DNS}} 👈🏼 via Cumbie
 - A static external IP to the GCP VM. 
 
 ---
