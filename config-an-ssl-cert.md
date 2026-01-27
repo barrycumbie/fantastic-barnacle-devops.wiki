@@ -7,6 +7,8 @@
 - Compute Engine VM (Ubuntu/Debian).
 - Node app runs on port 3000 (via PM2 or node).
 - {{A domain and can edit DNS}} 👈🏼 via Cumbie
+  - mine for this is going to be devops.barrycumbie.com
+  - yours will be communicated to me via an issue/checkpoint tba. 
 - A static external IP to the GCP VM. 
 
 ---
@@ -37,7 +39,8 @@ resolves to your VM IP.
 -->
 
 
-4. Install Nginx and Certbot
+## 1️⃣ Install Nginx and Certbot
+
 On the VM:
 
 ```bash
@@ -45,6 +48,7 @@ sudo apt update
 sudo apt install -y nginx certbot python3-certbot-nginx
 ```
 
+<!--
 Enable Nginx:
 
 ```bash
@@ -97,29 +101,50 @@ sudo systemctl reload nginx
 At this point:
 http://yourdomain.com should load your Node app.
 
-6. Issue SSL Certificate (Let’s Encrypt) + Auto HTTPS Redirect
-Run:
+-->
+
+## 2️⃣ Issue SSL Certificate (Let’s Encrypt) + Auto HTTPS Redirect
+
+```bash
 sudo certbot --nginx -d yourdomain.com -d www.yourdomain.com
+
 When prompted:
-Enter email
-Agree to terms
-Choose: Redirect HTTP to HTTPS
+- Enter email
+- Agree to terms
+- Choose: Redirect HTTP to HTTPS
+
 Certbot will:
-Fetch certificate
-Modify Nginx
-Enable HTTPS on port 443
-Force HTTP → HTTPS
+- Fetch certificate
+- Modify Nginx
+- Enable HTTPS on port 443
+- Force HTTP → HTTPS
+
 Test:
+
 Open https://yourdomain.com/
 You should see a valid lock icon.
-7. Enable Auto-Renewal
+
+## 3️⃣. Enable Auto-Renewal
+
 Check renewal timer:
+
+```bash
 sudo systemctl status certbot.timer
+```
+
 Test renewal:
+
+```bash
 sudo certbot renew --dry-run
-Certificates auto-renew every ~60 days.
-8. Update Node / Express for Proxy Awareness (Important)
+```
+
+👀 Certificates auto-renew every ~60 days.
+
+<!--
+## 4️⃣ Update Node / Express for Proxy Awareness (Important)
+
 In your Node app (Express):
+
 app.set('trust proxy', 1);
 If you use cookies / sessions:
 app.use(session({
@@ -139,6 +164,7 @@ Only allow local access to Node
 Make sure Node listens on:
 app.listen(3000, '127.0.0.1');
 So it’s not exposed publicly.
+-->
 
 
 
