@@ -107,6 +107,7 @@ http://yourdomain.com should load your Node app.
 
 ```bash
 sudo certbot --nginx -d yourdomain.com -d www.yourdomain.com
+```
 
 When prompted:
 - Enter email
@@ -164,7 +165,6 @@ Only allow local access to Node
 Make sure Node listens on:
 app.listen(3000, '127.0.0.1');
 So it’s not exposed publicly.
--->
 
 
 
@@ -179,3 +179,5 @@ Protocols:
 tcp:80
 tcp:443
 Node port (3000) should NOT be publicly open.
+
+-->
