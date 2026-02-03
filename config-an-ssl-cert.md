@@ -7,9 +7,12 @@
 - Compute Engine VM (Ubuntu/Debian).
 - Node app runs on port 3000 (via PM2 or node).
 - {{A domain and can edit DNS}} 👈🏼 via Cumbie
-  - mine for this is going to be devops.barrycumbie.com
+  - mine for this is going to be `devops.barrycumbie.com`
   - yours will be communicated to me via an issue/checkpoint tba. 
 - A static external IP to the GCP VM. 
+- on GCP VM, Firewall allows:
+  - 80/tcp (HTTP) ✅ needed for Let’s Encrypt validation
+  - 443/tcp (HTTPS) ✅ final site access
 
 ---
 <!--
@@ -38,6 +41,22 @@ ping yoursubdomain.barrycumbie.com
 resolves to your VM IP.
 -->
 
+## 0️⃣ verify DNS before running Certbot
+
+```bash
+ping yoursubdomain.barrycumbie.com
+```
+
+resolves to your VM IP.
+
+also try this
+
+```bash
+curl -I http://yoursubdomain.barrycumbie.com
+```
+
+💰 You just need a response. `200`, `301`, `302`, even `404` is fine. Timeout is not. 
+
 
 ## 1️⃣ Install Nginx and Certbot
 
@@ -48,18 +67,7 @@ sudo apt update
 sudo apt install -y nginx certbot python3-certbot-nginx
 ```
 
-<!--
-Enable Nginx:
-
-```bash
-sudo systemctl enable nginx
-sudo systemctl start nginx
-```
-
-Test:
-Open http://yoursubdomain.barrycumbie.com — you should see the Nginx welcome page, or your APP 
-
-5. Edit your Nginx Reverse Proxy Config
+## 2️⃣ edit `reverse-proxy` with server name
 
 ```bash
 sudo vim /etc/nginx/sites-available/reverse-proxy
@@ -70,7 +78,7 @@ in `reverse-proxy`
 ```bash
 server {
     listen 80;
-    server_name yoursubdomain.barrycumbie.com www.yoursubdomain.barrycumbie.com;
+    server_name yoursubdomain.barrycumbie.com;
 
     location / {
         proxy_pass http://127.0.0.1:3000;
@@ -92,19 +100,28 @@ server {
 Enable the site:
 
 ```bash
-sudo ln -s /etc/nginx/sites-available/reverse-proxy /etc/nginx/sites-enabled/
+# sudo ln -s /etc/nginx/sites-available/reverse-proxy /etc/nginx/sites-enabled/
 sudo nginx -t
 sudo systemctl reload nginx
 ```
 
 At this point: `http://yoursubdomain.barrycumbie.com` should load your Node app.
 
--->
-
-## 2️⃣ Issue SSL Certificate (Let’s Encrypt) + Auto HTTPS Redirect
+if not, enable Nginx:
 
 ```bash
-sudo certbot --nginx -d yoursubdomain.barrycumbie.com -d www.yoursubdomain.barrycumbie.com
+sudo systemctl enable nginx
+sudo systemctl start nginx
+```
+
+check: 
+Open http://yoursubdomain.barrycumbie.com — you should see the Nginx welcome page, or your APP 
+
+
+## 3️⃣ Issue SSL Certificate (Let’s Encrypt) + Auto HTTPS Redirect
+
+```bash
+sudo certbot --nginx -d yoursubdomain.barrycumbie.com -d
 ```
 
 When prompted:
@@ -124,7 +141,7 @@ Open https://yoursubdomain.barrycumbie.com
 
 You should see a valid lock icon.
 
-## 3️⃣. Enable Auto-Renewal
+## 4️⃣. Enable Auto-Renewal
 
 Check renewal timer:
 
