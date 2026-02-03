@@ -123,7 +123,7 @@ sudo vim /etc/nginx/sites-available/reverse-proxy
 ```vim 
 server {
     listen 80;
-    server_name yourchosensubdomain.barrycumbie.com;
+    server_name _; # updated from yourchosensubdomain.barrycumbie.com to the wildcard _ for now until we set up ssl
 
     location / {
         proxy_pass http://127.0.0.1:3000;
