@@ -13,7 +13,7 @@
 
 ---
 <!--
-## 1. Assign Static External IP (Recommended)
+## 1. Assign Static External IP 
 
 In GCP Console:
 VPC Network → IP addresses → Reserve Static Address (Regional, External)
@@ -28,12 +28,12 @@ At your domain registrar / DNS provider:
 
 Create records:
 
-A     yourdomain.com        → <YOUR_VM_STATIC_IP>  
-A     www.yourdomain.com    → <YOUR_VM_STATIC_IP>
+A     yoursubdomain.barrycumbie.com        → <YOUR_VM_STATIC_IP>  
+A     www.yoursubdomain.barrycumbie.com   → <YOUR_VM_STATIC_IP>
 
 Wait until:
 ```bash
-ping yourdomain.com
+ping yoursubdomain.barrycumbie.com
 
 resolves to your VM IP.
 -->
@@ -57,13 +57,12 @@ sudo systemctl start nginx
 ```
 
 Test:
-Open http://yourdomain.com — you should see the Nginx welcome page.
+Open http://yoursubdomain.barrycumbie.com — you should see the Nginx welcome page, or your APP 
 
-5. Create Nginx Reverse Proxy Config
-Create a site file:
+5. Edit your Nginx Reverse Proxy Config
 
 ```bash
-sudo nano /etc/nginx/sites-available/yourdomain.com
+sudo vim /etc/nginx/sites-available/reverse-proxy
 ```
 
 in `reverse-proxy`
@@ -71,7 +70,7 @@ in `reverse-proxy`
 ```bash
 server {
     listen 80;
-    server_name yourdomain.com www.yourdomain.com;
+    server_name yoursubdomain.barrycumbie.com www.yoursubdomain.barrycumbie.com;
 
     location / {
         proxy_pass http://127.0.0.1:3000;
@@ -93,20 +92,19 @@ server {
 Enable the site:
 
 ```bash
-sudo ln -s /etc/nginx/sites-available/yourdomain.com /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/reverse-proxy /etc/nginx/sites-enabled/
 sudo nginx -t
 sudo systemctl reload nginx
 ```
 
-At this point:
-http://yourdomain.com should load your Node app.
+At this point: `http://yoursubdomain.barrycumbie.com` should load your Node app.
 
 -->
 
 ## 2️⃣ Issue SSL Certificate (Let’s Encrypt) + Auto HTTPS Redirect
 
 ```bash
-sudo certbot --nginx -d yourdomain.com -d www.yourdomain.com
+sudo certbot --nginx -d yoursubdomain.barrycumbie.com -d www.yoursubdomain.barrycumbie.com
 ```
 
 When prompted:
@@ -122,7 +120,8 @@ Certbot will:
 
 Test:
 
-Open https://yourdomain.com/
+Open https://yoursubdomain.barrycumbie.com
+
 You should see a valid lock icon.
 
 ## 3️⃣. Enable Auto-Renewal
