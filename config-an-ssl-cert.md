@@ -141,7 +141,32 @@ Open https://yoursubdomain.barrycumbie.com
 
 You should see a valid lock icon.
 
-## 4️⃣. Enable Auto-Renewal
+## 4️⃣ check your `reverse-proxy` file
+
+```bash
+
+server {
+    listen 80;
+    server_name devops.barrycumbie.com;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name devops.barrycumbie.com;
+
+    ssl_certificate     /etc/letsencrypt/live/devops.barrycumbie.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/devops.barrycumbie.com/privkey.pem;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        ...
+    }
+}
+
+```
+
+## 5️⃣. Enable Auto-Renewal
 
 Check renewal timer:
 
@@ -156,6 +181,7 @@ sudo certbot renew --dry-run
 ```
 
 👀 Certificates auto-renew every ~60 days.
+
 
 <!--
 ## 4️⃣ Update Node / Express for Proxy Awareness (Important)
