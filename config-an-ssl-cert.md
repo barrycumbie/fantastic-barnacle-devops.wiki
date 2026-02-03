@@ -37,7 +37,7 @@ A     www.yoursubdomain.barrycumbie.com   → <YOUR_VM_STATIC_IP>
 Wait until:
 ```bash
 ping yoursubdomain.barrycumbie.com
-
+```
 resolves to your VM IP.
 -->
 
@@ -45,6 +45,16 @@ resolves to your VM IP.
 
 ```bash
 ping yoursubdomain.barrycumbie.com
+```
+If not, level up with `dig`
+
+```bash
+dig +short yoursubdomain.barrycumbie.com
+```
+
+not working? 
+```bash
+sudo apt install -y dnsutils
 ```
 
 resolves to your VM IP.
@@ -64,7 +74,7 @@ On the VM:
 
 ```bash
 sudo apt update
-sudo apt install -y nginx certbot python3-certbot-nginx
+sudo apt install -y certbot python3-certbot-nginx
 ```
 
 ## 2️⃣ edit `reverse-proxy` with server name
@@ -121,7 +131,7 @@ Open http://yoursubdomain.barrycumbie.com — you should see the Nginx welcome p
 ## 3️⃣ Issue SSL Certificate (Let’s Encrypt) + Auto HTTPS Redirect
 
 ```bash
-sudo certbot --nginx -d yoursubdomain.barrycumbie.com -d
+sudo certbot --nginx -d yoursubdomain.barrycumbie.com
 ```
 
 When prompted:
@@ -147,13 +157,13 @@ You should see a valid lock icon.
 
 server {
     listen 80;
-    server_name devops.barrycumbie.com;
+    server_name yoursubdomain.barrycumbie.com;
     return 301 https://$host$request_uri;
 }
 
 server {
     listen 443 ssl;
-    server_name devops.barrycumbie.com;
+    server_name yoursubdomain.barrycumbie.com;
 
     ssl_certificate     /etc/letsencrypt/live/devops.barrycumbie.com/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/devops.barrycumbie.com/privkey.pem;
@@ -180,8 +190,7 @@ Test renewal:
 sudo certbot renew --dry-run
 ```
 
-👀 Certificates auto-renew every ~60 days.
-
+> 👀 Certificates are valid for 90 days; auto-renew runs regularly and renews before expiration.
 
 <!--
 ## 4️⃣ Update Node / Express for Proxy Awareness (Important)
