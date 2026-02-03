@@ -12,7 +12,7 @@ w3.d4,5   [tu19/th21]    sp2.d1,2   Feb 19. MLK Jr Day
 w4.d6,7    [tu27/th29]   sp2.d3|sp3.d1
 
 February
-w5.d8,9    [tu4/th6]    
+w5.d8,9    [tu3/t56]     sp3.d2,3
 w6.d10,11 [tu10/th11]   
 w7.d12,13  [tu17/th29]    Feb 20 winter "break" 
 w8.d114,15  [tu24/th25]   Feb 27 = midterm 
