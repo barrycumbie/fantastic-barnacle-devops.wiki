@@ -71,7 +71,7 @@ app.listen(PORT, () => {
 })
 ```
 
-- at this point, allegedly, you should be able to see your app using: http://34.125.200.148/:3000 (using your external IP) 
+- at this point, allegedly, you should be able to see your app using: http://34.125.200.148:3000 (using your external IP) 
   - note! not `https:`
   - also, this didn't work for me but maybe have to wait a bit for it to save, load, & propagate. 
 
