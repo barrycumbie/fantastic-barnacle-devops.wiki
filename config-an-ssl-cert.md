@@ -88,7 +88,7 @@ in `reverse-proxy`
 ```bash
 server {
     listen 80;
-    server_name _;
+    server_name yoursubdomain.barrycumbie.com;
 
     location / {
         proxy_pass http://127.0.0.1:3000;
