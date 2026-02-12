@@ -88,7 +88,7 @@ in `reverse-proxy`
 ```bash
 server {
     listen 80;
-    server_name yoursubdomain.barrycumbie.com;
+    server_name _; # update: note this for the moment, too soon. yoursubdomain.barrycumbie.com;
 
     location / {
         proxy_pass http://127.0.0.1:3000;
@@ -125,7 +125,7 @@ sudo systemctl start nginx
 ```
 
 check: 
-Open http://yoursubdomain.barrycumbie.com — you should see the Nginx welcome page, or your APP 
+Open http://yourExternalIP — you should see the Nginx welcome page, or your APP 
 
 
 ## 3️⃣ Issue SSL Certificate (Let’s Encrypt) + Auto HTTPS Redirect
